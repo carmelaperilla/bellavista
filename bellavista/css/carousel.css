@@ -1,0 +1,124 @@
+/* Rooms & Suites: centred photo with a white card over its lower edge, neighbours peeking in faded at the sides (js/carousel.js) */
+.rcar {
+  position: relative;
+  margin-top: 22px;
+}
+.rcar .rcar-track {
+  position: relative;
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 6px calc((100% - var(--sw)) / 2) 26px;
+  --sw: min(700px, 80%);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.rcar .rcar-track::-webkit-scrollbar {
+  display: none;
+}
+.rcar .rcar-track.drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.rcar .rcar-track:focus-visible {
+  outline-offset: -2px;
+}
+.rcar .rc {
+  flex: 0 0 var(--sw);
+  scroll-snap-align: center;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  opacity: .4;
+  transform: scale(.88);
+  transition:
+    opacity .35s,
+    transform .35s;
+  display: flex;
+  flex-direction: column;
+}
+.rcar .rc.on {
+  opacity: 1;
+  transform: none;
+}
+.rcar .rc img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 30px;
+  box-shadow: none;
+  -webkit-user-drag: none;
+}
+.rcar .rc > div {
+  position: relative;
+  width: 86%;
+  margin: -86px auto 0;
+  padding: 22px 26px 24px;
+  background: var(--paper, #fff);
+  border-radius: 22px;
+  box-shadow: 0 14px 34px -16px rgba(40, 30, 10, .45);
+}
+.rcar .rc h3 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.rcar .rc:not(.on) > div {
+  pointer-events: none;
+}
+.rcar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.rcar-nav button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--taupe, #6a472a);
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0 4px;
+}
+.rcar-nav button:hover:not(:disabled) {
+  color: var(--olive, #5c5436);
+  transform: scale(1.15);
+}
+.rcar-nav button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+.rcar-count {
+  min-width: 56px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink, #2f2b1d);
+  letter-spacing: .06em;
+}
+@media (max-width: 700px) {
+  .rcar .rcar-track {
+    --sw: 86%;
+    gap: 12px;
+  }
+  .rcar .rc img {
+    height: 260px;
+    border-radius: 24px;
+  }
+  .rcar .rc > div {
+    width: 92%;
+    margin-top: -56px;
+    padding: 16px 18px 18px;
+    border-radius: 18px;
+  }
+}

@@ -1,0 +1,994 @@
+/* ==========================================================
+   Bella Vista - theme.css
+   Makes the guest website match the staff portal (admin/assets/css/admin.css):
+   same colours, Poppins, pill buttons, soft rounded panels, pill search bar.
+   Loaded LAST on every guest page, so it overrides style.css, custom.css and details.css.
+   ========================================================== */
+:root {
+  --olive: #5c5436;
+  --sand: #b8a177;
+  --rose: #9b6d56;
+  --taupe: #6a472a;
+  --ivory: #d1bb96;
+  --cream: #f6f1e6;
+  --paper: #fcfaf4;
+  --pill: #e9d8ae;
+  --ink: #2f2b1d;
+  --muted: #6b644d;
+  --line: #e4dac2;
+  --moss: #6b7f3e;
+  --gold-2: #c79a2e;
+  --serif: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 14px 34px -18px rgba(60, 45, 20, 0.45);
+  /* old variable names used by the guest scripts, pointed at the new palette */
+  --g: var(--olive);
+  --g2: var(--taupe);
+  --gold: var(--rose);
+  --c: var(--cream);
+  --card: var(--paper);
+  --bd: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  background: var(--cream);
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--olive);
+  line-height: 1.1;
+}
+h2 {
+  font-size: clamp(30px, 4vw, 40px);
+  margin: 0 0 8px;
+}
+h3 {
+  font-size: 22px;
+}
+a {
+  color: var(--taupe);
+}
+:focus-visible {
+  outline: 3px solid var(--sand);
+  outline-offset: 2px;
+}
+section {
+  padding: 52px clamp(16px, 4vw, 48px);
+  max-width: 1180px;
+}
+section > p,
+.ctr + p {
+  color: var(--muted);
+}
+.ctr {
+  text-align: center;
+}
+
+/* ---------- top bar (same as the portal) ---------- */
+nav,
+.topnav {
+  background: rgba(246, 241, 230, 0.93);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px clamp(16px, 4vw, 48px);
+}
+.topnav {
+  gap: 22px;
+  justify-content: flex-start;
+  z-index: 50;
+}
+.topnav .brand {
+  gap: 12px;
+  text-decoration: none;
+  color: var(--olive);
+  font-weight: 400;
+}
+.topnav .brand-logo {
+  height: 46px;
+  border-radius: 0;
+}
+.topnav .brand b {
+  display: block;
+  font: 600 25px/1 var(--serif);
+}
+.topnav .brand small {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.nav-links a {
+  padding: 8px 17px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.nav-links a:hover {
+  background: var(--pill);
+}
+.nav-right {
+  margin-left: 0;
+  gap: 10px;
+}
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-right {
+    margin-left: auto;
+  }
+}
+.dd-btn {
+  border-radius: 999px;
+  border: 1.5px solid var(--taupe);
+  background: transparent;
+  color: var(--taupe);
+  font-family: var(--sans);
+}
+.dd-btn:hover,
+.dd.open > .dd-btn {
+  background: var(--pill);
+  border-color: var(--taupe);
+}
+.burger,
+.burger::before,
+.burger::after {
+  background: var(--taupe);
+}
+.dd-panel {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  font-family: var(--sans);
+}
+.dd-panel h4 {
+  font: 600 11px var(--sans);
+  color: var(--muted);
+}
+.dd-panel a,
+.dd-panel button {
+  border-radius: 12px;
+  color: var(--ink);
+}
+/* filled buttons in the menu (Sign up) keep white text; the outlined Login button keeps its brown text */
+.dd-panel .btn:not(.o),
+.dd-panel .btn:not(.o):hover,
+.dd-panel .btn:not(.o):focus {
+  color: #fff;
+}
+.dd-panel a:hover,
+.dd-panel a:focus {
+  background: var(--pill);
+  color: var(--olive);
+}
+.avatar {
+  background: var(--olive);
+  color: #fff;
+}
+
+/* ---------- buttons: pills ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--taupe);
+  background: var(--taupe);
+  color: #fff;
+  font: 500 14px var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.btn:hover {
+  background: #55391f;
+}
+.btn.s {
+  padding: 5px 15px;
+  font-size: 12.5px;
+}
+.btn.o {
+  background: transparent;
+  color: var(--taupe);
+}
+.btn.o:hover {
+  background: var(--pill);
+}
+.btn.r {
+  background: transparent;
+  border-color: #8a4a36;
+  color: #8a4a36;
+}
+.btn.r:hover {
+  background: #f2ddd4;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.go,
+.round-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--taupe);
+  font-size: 24px;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.go:hover {
+  background: #55391f;
+  transform: translateX(2px);
+}
+
+/* ---------- hero + pill search bar (same as the portal's Overview) ---------- */
+section.hero {
+  max-width: 1180px;
+  margin-top: 24px;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+.heroimg {
+  border-radius: 34px;
+  min-height: 480px;
+  box-shadow: var(--shadow);
+  background:
+    linear-gradient(180deg, rgba(35, 31, 17, 0.12) 0%, rgba(35, 31, 17, 0.7) 100%),
+    var(--img) center 45% / cover;
+  padding: clamp(24px, 4vw, 46px) clamp(24px, 4vw, 46px) 150px;
+  justify-content: flex-end;
+}
+.heroimg::before {
+  content: "Bella Vista Hotel & Events Place";
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin-bottom: 10px;
+}
+.heroimg h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  max-width: 640px;
+  margin: 0;
+}
+.hero-tagline {
+  color: #f3ead5;
+  font-size: 16px;
+  margin: 10px 0 0;
+}
+.sbar {
+  background: var(--pill);
+  backdrop-filter: none;
+  border-radius: 30px;
+  padding: 16px 22px;
+  gap: 18px;
+  box-shadow: var(--shadow);
+  margin: -92px clamp(12px, 3vw, 36px) 0;
+  grid-template-columns: 1.3fr 1fr 1fr 0.6fr auto;
+}
+.sbar label {
+  font: 500 13px var(--sans);
+  color: var(--ink);
+}
+.sbar input,
+.sbar select {
+  border-bottom: 1px solid rgba(106, 71, 42, 0.45);
+  padding: 8px 2px;
+  margin-top: 2px;
+  background: transparent;
+}
+@media (max-width: 800px) {
+  .sbar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .go {
+    width: 100%;
+    border-radius: 999px;
+  }
+}
+
+/* ---------- cards and panels ---------- */
+.card,
+.rc,
+.rv,
+.rq {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+.card {
+  padding: 24px;
+}
+.rc {
+  overflow: hidden;
+}
+.rc img {
+  height: 220px;
+}
+.rc > div {
+  padding: 20px 22px 22px;
+}
+.rc h3 {
+  margin: 0 0 6px;
+}
+.rc p {
+  color: var(--muted);
+}
+.rc b {
+  color: var(--olive);
+}
+.ev img,
+.abimg,
+.prev {
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+.gal img {
+  border-radius: 22px;
+}
+.tile {
+  border-radius: 22px;
+}
+.sum {
+  background: #f1ead8;
+  border: 0;
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+.sum-total {
+  border-top: 2px solid var(--sand);
+}
+.note {
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  background: #f1ead8;
+  color: var(--ink);
+}
+.evbox {
+  background: #f1ead8;
+  border: 0;
+  border-radius: 22px;
+}
+.steps h3 .n {
+  background: var(--olive);
+  color: #fff;
+}
+
+/* ---------- forms ---------- */
+label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 12px;
+}
+input,
+select,
+textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+}
+label > input,
+label > select,
+label > textarea {
+  margin-top: 5px;
+}
+input[type=checkbox],
+input[type=radio],
+.agree-box {
+  width: auto;
+}
+.seg label {
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+}
+.seg label:has(input:checked) {
+  border-color: var(--taupe);
+  background: var(--pill);
+}
+/* ---------- messages, tags, toast ---------- */
+.msg {
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+.msg.err,
+.err {
+  background: #f2ddd4;
+  color: #7a3e2c;
+}
+.msg.ok,
+.ok {
+  background: #dee7cb;
+  color: #3e5421;
+}
+.msg.info {
+  background: #f1ead8;
+  color: var(--ink);
+}
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e7e3d6;
+  color: #4f4a36;
+}
+.Pending,
+.Reserved,
+.tag.New {
+  background: #f3e7c3;
+  color: #6f5210;
+}
+.Approved,
+.Available,
+.tag.Done {
+  background: #dee7cb;
+  color: #3e5421;
+}
+.Checked-in,
+.Occupied,
+.tag.In-progress {
+  background: #e9d6c0;
+  color: #5a3a1d;
+}
+.Completed {
+  background: #e7e3d6;
+  color: #4f4a36;
+}
+.Cancelled {
+  background: #f2ddd4;
+  color: #7a3e2c;
+}
+.No-show {
+  background: #e6d9d3;
+  color: #5c2f22;
+}
+#toast {
+  background: var(--olive);
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-family: var(--sans);
+}
+
+/* ---------- tables (My Bookings etc.) ---------- */
+.wrap {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+table {
+  font-size: 14px;
+}
+th {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  background: #f1ead8;
+}
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- pop-ups (Terms, login, Learn more) ---------- */
+.modal {
+  background: rgba(47, 43, 29, 0.55);
+  backdrop-filter: blur(2px);
+}
+.modal .card {
+  border-radius: 30px;
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- footer ---------- */
+footer {
+  background: var(--olive);
+  color: var(--ivory);
+  border-radius: 34px 34px 0 0;
+  padding: 30px 5vw;
+  line-height: 1.8;
+}
+.footer-link {
+  color: var(--ivory);
+}
+
+/* ---------- "Learn more" pop-up ---------- */
+.dm-box {
+  border-radius: 30px;
+  background: var(--paper);
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.6);
+}
+.learn {
+  border: 1.5px solid var(--taupe);
+  border-radius: 999px;
+  color: var(--taupe);
+}
+.learn:hover {
+  background: var(--pill);
+}
+
+/* ---------- Poppins headings: slightly smaller and tighter than the old serif ---------- */
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+h2 {
+  font-size: clamp(26px, 3.4vw, 34px);
+}
+h3 {
+  font-size: 19px;
+}
+.heroimg h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.1;
+}
+.topnav .brand b {
+  font: 600 21px/1.1 var(--sans);
+}
+
+/* ---------- hero: taller (fits the screen) with the booking bar INSIDE the picture ---------- */
+section.hero {
+  position: relative;
+}
+.heroimg {
+  min-height: clamp(560px, calc(100svh - 120px), 760px);
+  padding-bottom: 190px;
+}
+.sbar {
+  position: absolute;
+  left: calc(clamp(16px, 4vw, 48px) + clamp(12px, 2.4vw, 30px));
+  right: calc(clamp(16px, 4vw, 48px) + clamp(12px, 2.4vw, 30px));
+  bottom: clamp(16px, 3vw, 30px);
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .heroimg {
+    min-height: 640px;
+    padding-bottom: 290px;
+  }
+}
+
+/* ---------- Terms & Conditions pop-up: the list scrolls, the agree box and buttons stay visible ---------- */
+#tc .card {
+  width: min(560px, 100%);
+  max-height: min(88vh, 760px);
+  max-height: min(88dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* only the list below scrolls, so the rounded corners stay clean */
+  padding: 28px 28px 22px;
+}
+#tc .card h3 {
+  margin: 0 0 14px;
+  flex: none;
+}
+#tcb {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 14px 6px 4px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--olive) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+}
+#tcb::-webkit-scrollbar {
+  width: 6px;
+}
+#tcb::-webkit-scrollbar-thumb {
+  background: var(--olive);
+  border-radius: 6px;
+}
+#tcb ol {
+  margin: 0;
+  padding-left: 22px;
+}
+#tcb li {
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+.tc-foot {
+  flex: none;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 14px;
+}
+.tc-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tc-agree input {
+  margin-top: 4px;
+  flex: none;
+}
+#tm:not(:empty) {
+  margin-top: 10px;
+}
+.tc-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (max-width: 480px) {
+  #tc .card {
+    padding: 22px 18px 18px;
+  }
+  .tc-btns .btn {
+    flex: 1;
+  }
+}
+
+/* Pop-ups sit above the sticky navbar (z-index 50) but below toasts (60) and the chat button (70) */
+.modal {
+  z-index: 55;
+  padding: 20px 16px;
+}
+
+/* Small helper line under a form field (e.g. the email note on the profile page): plain text, no box, no overlap */
+.pf-hint {
+  display: block;
+  margin: 6px 4px 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Amount still to pay (room service balance) */
+.msg.warn {
+  background: #f6e6c4;
+  color: #6b4a12;
+}
+
+/* ---------- top bar buttons: one clear order (v30b) ----------
+   Book now = the one solid button (main action) · Sign up = outline · Login = quiet text · Menu = round outline.
+   All the same height so the row looks even. */
+.topnav .nav-right {
+  gap: 8px;
+}
+.topnav .nav-right .btn.s,
+.topnav .nav-right .dd-btn.icon-btn {
+  height: 38px;
+  box-sizing: border-box;
+}
+.topnav .nav-right .btn.s {
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.topnav .nav-right .nav-book {
+  padding: 0 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px -8px rgba(106, 71, 42, 0.7);
+}
+.topnav .nav-right .btn.o {
+  background: transparent;
+  color: var(--taupe);
+  border-color: var(--taupe);
+}
+.topnav .nav-right .btn.o:hover {
+  background: var(--taupe);
+  color: #fff;
+}
+.topnav .nav-right .btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--taupe);
+  padding: 0 14px;
+}
+.topnav .nav-right .btn.ghost:hover {
+  background: var(--pill);
+  border-color: transparent;
+}
+.topnav .nav-right .dd-btn.icon-btn {
+  width: 38px;
+  padding: 0;
+  justify-content: center;
+}
+/* a thin divider between the main action and the account buttons */
+.topnav .nav-right .auth-row {
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  gap: 4px;
+}
+@media (max-width: 640px) {
+  .topnav .nav-right .auth-row {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .topnav .nav-right .btn.s {
+    padding: 0 14px;
+  }
+  .topnav .nav-right .btn.ghost {
+    padding: 0 8px;
+  }
+}
+
+/* ---------- home page pop-ups: Event Hall how-to card + gallery tabs and photo viewer (js/popups.js) ---------- */
+body.pop-open {
+  overflow: hidden;
+}
+.ev-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.modal.pop {
+  z-index: 80;
+  overflow-y: auto;
+}
+.modal.pop .pop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-width: 640px;
+  max-height: calc(100dvh - 40px);
+  padding: 26px 28px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+}
+.modal.pop .how-hall {
+  max-width: none;
+  margin: 0;
+  padding-right: 28px;
+}
+.modal.pop .how-hall h3 {
+  margin: 0 0 8px;
+}
+.modal.pop .how-hall ol {
+  margin: 8px 0 12px 20px;
+  line-height: 1.6;
+  font-size: 14.5px;
+}
+.modal.pop .how-hall .note {
+  margin: 0;
+}
+.pop-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pop-x:hover {
+  background: var(--pill);
+}
+.pop-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 14px;
+}
+
+/* gallery: one group at a time */
+.gal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 6px;
+}
+.gal-tab {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--taupe);
+  background: transparent;
+  color: var(--taupe);
+  font: 600 13.5px var(--sans);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.gal-tab:hover {
+  background: var(--pill);
+}
+.gal-tab.on {
+  background: var(--taupe);
+  color: #fff;
+}
+.gal[hidden],
+.gal-title[hidden] {
+  display: none;
+}
+.gal figure a {
+  cursor: zoom-in;
+}
+
+/* gallery photo viewer */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: rgba(20, 18, 12, .88);
+}
+.lb.on {
+  display: flex;
+}
+.lb figure {
+  margin: 0;
+  max-width: min(1000px, 100%);
+  text-align: center;
+}
+.lb img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 120px);
+  margin: 0 auto;
+  border-radius: 14px;
+  object-fit: contain;
+}
+.lb figcaption {
+  margin-top: 10px;
+  color: #f1e9d6;
+  font-size: 14px;
+}
+.lb-x,
+.lb-nav {
+  border: 0;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.lb-x:hover,
+.lb-nav:hover {
+  background: rgba(255, 255, 255, .3);
+}
+.lb-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  font-size: 26px;
+  line-height: 1;
+}
+.lb-nav {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  font-size: 30px;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .lb {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+  .lb figure {
+    order: 1;
+    width: 100%;
+  }
+  .lb-prev {
+    order: 2;
+  }
+  .lb-next {
+    order: 3;
+  }
+  .modal.pop .pop-card {
+    padding: 22px 18px 14px;
+  }
+}
+
+/* more air between the gallery tabs and the photos (v30c) */
+.gal-tabs {
+  margin: 18px 0 26px;
+}
+
+/* Event Hall button row: every button the same size and the same gap (v30d) */
+.ev-btns {
+  gap: 12px;
+}
+.ev-btns > .btn,
+.ev-btns > .learn {
+  margin: 0;
+  padding: 0 24px;
+  height: 44px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 14px var(--sans);
+  border: 1.5px solid var(--taupe);
+  border-radius: 999px;
+}
+
+/* Login / sign-up pop-up: just a round x in the upper right (no Close button) */
+.modal .auth-card {
+  position: relative;
+}
+.auth-x {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.auth-x:hover,
+.auth-x:focus-visible {
+  background: var(--pill);
+  color: var(--ink);
+}
+.auth-head h3 {
+  padding-right: 44px;
+}

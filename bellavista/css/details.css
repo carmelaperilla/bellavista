@@ -1,0 +1,266 @@
+/* ==========================================================
+   Bella Vista - details.css
+   "Learn more" popup for rooms and the Event Hall.
+   Used together with js/details.js
+   ========================================================== */
+
+/* ---------- "Learn more" button on the cards ---------- */
+.learn {
+  display: inline-block;
+  margin: 0 8px 0 0;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--g2);
+  font: 600 13px Poppins, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.learn:hover {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* Photos on the cards are clickable */
+.rc img,
+.ev img {
+  cursor: pointer;
+}
+
+/* ---------- Popup overlay ---------- */
+.dm {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+  overflow-y: auto;
+  background: rgba(20, 20, 18, .72);
+}
+
+.dm.open {
+  display: flex;
+}
+
+/* ---------- Popup box ---------- */
+.dm-box {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  color: #2b2b2b;
+  font-family: Poppins, sans-serif;
+}
+
+.dm-x {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Main photo + arrows ---------- */
+.dm-main {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  max-height: 70vh;
+  width: 100%;
+  background: #111;
+  overflow: hidden;
+}
+
+/* soft blurred copy of the photo fills any empty side space */
+.dm-main::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  background: var(--dm-bg) center / cover no-repeat;
+  filter: blur(28px) brightness(.7);
+}
+
+.dm-main img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dm-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .88);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dm-prev {
+  left: 12px;
+}
+
+.dm-next {
+  right: 12px;
+}
+
+/* ---------- Thumbnails ---------- */
+.dm-thumbs {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  overflow-x: auto;
+  background: var(--c);
+}
+
+.dm-thumbs img {
+  flex: 0 0 auto;
+  width: 90px;
+  height: 60px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  object-fit: cover;
+  opacity: .6;
+  cursor: pointer;
+}
+
+.dm-thumbs img.on {
+  border-color: var(--gold);
+  opacity: 1;
+}
+
+/* ---------- Text area ---------- */
+.dm-body {
+  padding: 24px 28px 28px;
+}
+
+.dm-body h2 {
+  margin: 0 0 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 30px;
+}
+
+.dm-body h4 {
+  margin: 18px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--bd);
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+}
+
+.dm-body p {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.dm-tag {
+  margin: 0 0 16px;
+  color: var(--g2);
+  font-size: 15px;
+}
+
+/* ---------- Quick-fact chips ---------- */
+.dm-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+
+.dm-facts span {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: var(--c);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- Two-column layout ---------- */
+.dm-cols {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* ---------- Check-mark lists ---------- */
+.dm-body ul {
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 16px;
+  list-style: none;
+  font-size: 14px;
+}
+
+.dm-body ul.one-col {
+  columns: 1;
+}
+
+.dm-body li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+  break-inside: avoid;
+}
+
+.dm-body li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ---------- Rates box ---------- */
+.dm-rate {
+  padding: 14px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: var(--c);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.dm-rate b.big {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+}
+
+/* ---------- Buttons row ---------- */
+.dm-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .dm-body {
+    padding: 18px;
+  }
+
+  .dm-body h2 {
+    font-size: 24px;
+  }
+
+  .dm-body ul {
+    columns: 1;
+  }
+}

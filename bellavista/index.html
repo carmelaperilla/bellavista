@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bella Vista Hotel &amp; Events Place</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=20261128b">
+    <link rel="stylesheet" href="css/custom.css?v=20261133b">
+    <link rel="stylesheet" href="css/details.css?v=20261128b">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="css/theme.css?v=20261203">
+    <link rel="stylesheet" href="css/chat.css?v=20261129">
+    <link rel="stylesheet" href="css/carousel.css?v=20261128b">
+    <link rel="stylesheet" href="css/assistant.css?v=20261128b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+</head>
+
+<body>
+
+<div id="site">
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="topnav" id="topnav"></nav>
+
+    <!-- ================= HERO + QUICK SEARCH ================= -->
+    <section class="hero" id="home">
+        <div class="heroimg">
+            <h1>Escape to the Foothills</h1>
+            <p class="hero-tagline">Where Every Stay Blooms Into a Memory.</p>
+        </div>
+
+        <div class="sbar">
+            <label>Room / Facility
+                <select id="hun" required></select>
+            </label>
+            <label><span id="hcil">Check In</span>
+                <input id="hci" required type="date">
+            </label>
+            <label id="hcowrap">Check Out
+                <input id="hco" required type="date">
+            </label>
+            <label>Guests
+                <input id="hpx" required type="number" min="1" value="2">
+            </label>
+            <button class="go" id="go" aria-label="Search">➜</button>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT US ================= -->
+    <section id="about" class="about-grid">
+        <div>
+            <h2>About Us</h2>
+            <p>
+                Bella Vista is a premier eco-chic boutique hotel and events destination
+                nestled at the scenic foothills of the mountains. It offers a tranquil,
+                elegant and exclusive retreat for families, tourists and corporate clients
+                looking for a peaceful sanctuary away from the hustle and bustle of the city.
+            </p>
+        </div>
+        <div class="tile abimg"></div>
+    </section>
+
+    <!-- ================= OUR HISTORY ================= -->
+    <section id="history">
+        <h2>Our History</h2>
+        <p>
+            Established in 2021, Bella Vista began as an exclusive family-owned resthouse.
+            Due to growing demand for intimate celebrations and restful getaways, it was
+            expanded and transformed into a boutique hotel and events venue. Today it is
+            celebrated for its warm Filipino hospitality, picturesque views, and top-tier
+            service for both accommodations and special events.
+        </p>
+    </section>
+
+    <!-- ================= ROOMS & SUITES ================= -->
+    <!-- "Learn more" buttons are added here automatically by js/details.js -->
+    <section id="rooms">
+        <h2 class="ctr">Rooms &amp; Suites</h2>
+        <p class="ctr">Check-in 2:00 PM · Check-out 12:00 NN · Open Monday to Sunday</p>
+
+        <div class="rooms">
+            <div class="rc">
+                <img src="images/rm1.jpg" alt="Amethyst" loading="lazy">
+                <div>
+                    <h3>Amethyst <small>(Room A)</small></h3>
+                    <p>
+                        Standard Room · 2–3 guests<br>
+                        <b data-rate="Amethyst">₱3,500</b> / night · +<span data-extra="Amethyst">₱1,000</span> for a 3rd guest
+                    </p>
+                    <button class="btn s" data-unit="Amethyst">Book this room</button>
+                </div>
+            </div>
+
+            <div class="rc">
+                <img src="images/rm2.jpg" alt="Emerald" loading="lazy">
+                <div>
+                    <h3>Emerald <small>(Room B)</small></h3>
+                    <p>
+                        Standard Room · 2–3 guests<br>
+                        <b data-rate="Emerald">₱3,500</b> / night · +<span data-extra="Emerald">₱1,000</span> for a 3rd guest
+                    </p>
+                    <button class="btn s" data-unit="Emerald">Book this room</button>
+                </div>
+            </div>
+
+            <div class="rc">
+                <img src="images/rm3.jpg" alt="Sapphire" loading="lazy">
+                <div>
+                    <h3>Sapphire <small>(Room C)</small></h3>
+                    <p>
+                        Standard Room · 2–3 guests<br>
+                        <b data-rate="Sapphire">₱3,500</b> / night · +<span data-extra="Sapphire">₱1,000</span> for a 3rd guest
+                    </p>
+                    <button class="btn s" data-unit="Sapphire">Book this room</button>
+                </div>
+            </div>
+
+            <div class="rc">
+                <img src="images/rm6.jpg" alt="Diamond" loading="lazy">
+                <div>
+                    <h3>Diamond <small>(FR1)</small></h3>
+                    <p>
+                        Family Room · 4–5 guests<br>
+                        <b data-rate="Diamond">₱6,000</b> / night · covers up to 5 guests
+                    </p>
+                    <button class="btn s" data-unit="Diamond">Book this room</button>
+                </div>
+            </div>
+
+            <div class="rc">
+                <img src="images/rm4.jpg" alt="Ruby" loading="lazy">
+                <div>
+                    <h3>Ruby <small>(FR2)</small></h3>
+                    <p>
+                        Family Room · 4–5 guests<br>
+                        <b data-rate="Ruby">₱6,000</b> / night · covers up to 5 guests
+                    </p>
+                    <button class="btn s" data-unit="Ruby">Book this room</button>
+                </div>
+            </div>
+
+            <div class="rc">
+                <img src="images/rm5.jpg" alt="Opal" loading="lazy">
+                <div>
+                    <h3>Opal <small>(FR3)</small></h3>
+                    <p>
+                        Family Room · 4–5 guests<br>
+                        <b data-rate="Opal">₱6,000</b> / night · covers up to 5 guests
+                    </p>
+                    <button class="btn s" data-unit="Opal">Book this room</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SMART BOOKING ASSISTANT (js/assistant.js, api.php?a=recommend) ================= -->
+    <section id="assistant">
+        <h2>Find My Room</h2>
+        <p>Not sure which room suits you? Tell us about your trip and our Smart Booking Assistant will check what is
+            available, match it to your group and budget, and work out the total.</p>
+
+        <div class="card sa">
+            <form id="sa-form" novalidate>
+                <fieldset class="seg-wrap">
+                    <legend>What are you planning?</legend>
+                    <div class="seg">
+                        <label><input type="radio" name="sa-purpose" value="stay" checked> Overnight stay</label>
+                        <label><input type="radio" name="sa-purpose" value="event"> Event or gathering</label>
+                    </div>
+                </fieldset>
+
+                <div class="sa-grid">
+                    <label><span id="sa-cil">Check-in (2:00 PM)</span>
+                        <input type="date" id="sa-in" required>
+                    </label>
+                    <label id="sa-cowrap">Check-out (12:00 NN)
+                        <input type="date" id="sa-out" required>
+                    </label>
+                    <label><span id="sa-pl">Guests</span>
+                        <input type="number" id="sa-px" required min="1" max="500" value="2" inputmode="numeric">
+                    </label>
+                    <label><span id="sa-bl">Budget per night (₱)</span>
+                        <input type="number" id="sa-budget" min="1" step="100" inputmode="numeric">
+                    </label>
+                    <label id="sa-typewrap">Preferred accommodation
+                        <select id="sa-type">
+                            <option value="any">No preference</option>
+                            <option value="std">Standard Room</option>
+                            <option value="fam">Family Room</option>
+                        </select>
+                    </label>
+                    <label id="sa-evwrap" hidden>Type of event
+                        <select id="sa-evt"></select>
+                    </label>
+                    <label>What matters most?
+                        <select id="sa-prio">
+                            <option value="balanced">A balanced choice</option>
+                            <option value="budget">Closest to my budget</option>
+                            <option value="space">More space for my group</option>
+                        </select>
+                    </label>
+                </div>
+
+                <!-- Event Hall only: will some guests also need rooms? -->
+                <div id="sa-evroomwrap" hidden>
+                    <fieldset class="seg-wrap">
+                        <legend>Will some of your guests stay overnight? (avail a room)</legend>
+                        <div class="seg">
+                            <label><input type="radio" name="sa-evroom" value="0" checked> No, just the hall</label>
+                            <label><input type="radio" name="sa-evroom" value="1"> Yes, we need room(s)</label>
+                        </div>
+                    </fieldset>
+                    <div class="sa-grid" id="sa-evroomfields" hidden>
+                        <label>How many persons need a room?
+                            <input type="number" id="sa-rpx" min="1" max="500" value="2" inputmode="numeric">
+                        </label>
+                        <label>Room check-out (12:00 NN)
+                            <input type="date" id="sa-rout">
+                        </label>
+                    </div>
+                </div>
+
+                <label class="sa-flex"><input type="checkbox" id="sa-flex"> I am flexible with my dates (also show nearby dates)</label>
+                <p class="sa-actions"><button class="btn" type="submit" id="sa-go">Find my best match</button></p>
+            </form>
+
+            <div id="sa-res" class="sa-res" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section id="gallery">
+        <h2 class="ctr">Gallery</h2>
+        <h3 class="gal-title">Hotel &amp; Grounds</h3>
+        <div class="gal">
+            <figure>
+                <a href="images/hotel.jpg" target="_blank">
+                    <img loading="lazy" src="images/hotel.jpg" alt="Bella Vista Hotel">
+                </a>
+                <figcaption>Bella Vista Hotel</figcaption>
+            </figure>
+            <figure>
+                <a href="images/lobby.jpg" target="_blank">
+                    <img loading="lazy" src="images/lobby.jpg" alt="Lobby & Lounge">
+                </a>
+                <figcaption>Lobby &amp; Lounge</figcaption>
+            </figure>
+            <figure>
+                <a href="images/fr1.jpg" target="_blank">
+                    <img loading="lazy" src="images/fr1.jpg" alt="Pool Terrace & Hotel View">
+                </a>
+                <figcaption>Pool Terrace &amp; Hotel View</figcaption>
+            </figure>
+        </div>
+        <h3 class="gal-title">Pool &amp; Leisure</h3>
+        <div class="gal">
+            <figure>
+                <a href="images/pool.jpg" target="_blank">
+                    <img loading="lazy" src="images/pool.jpg" alt="Poolside Cabanas">
+                </a>
+                <figcaption>Poolside Cabanas</figcaption>
+            </figure>
+            <figure>
+                <a href="images/pool1.jpg" target="_blank">
+                    <img loading="lazy" src="images/pool1.jpg" alt="Infinity Pool at Sunset">
+                </a>
+                <figcaption>Infinity Pool at Sunset</figcaption>
+            </figure>
+            <figure>
+                <a href="images/pool2.jpg" target="_blank">
+                    <img loading="lazy" src="images/pool2.jpg" alt="Pool & Mountain View">
+                </a>
+                <figcaption>Pool &amp; Mountain View</figcaption>
+            </figure>
+            <figure>
+                <a href="images/firepit.jpg" target="_blank">
+                    <img loading="lazy" src="images/firepit.jpg" alt="Firepit Lounge">
+                </a>
+                <figcaption>Firepit Lounge</figcaption>
+            </figure>
+            <figure>
+                <a href="images/gym.jpg" target="_blank">
+                    <img loading="lazy" src="images/gym.jpg" alt="Fitness Gym">
+                </a>
+                <figcaption>Fitness Gym</figcaption>
+            </figure>
+            <figure>
+                <a href="images/tennis.jpg" target="_blank">
+                    <img loading="lazy" src="images/tennis.jpg" alt="Tennis Court">
+                </a>
+                <figcaption>Tennis Court</figcaption>
+            </figure>
+            <figure>
+                <a href="images/lounge2.jpg" target="_blank">
+                    <img loading="lazy" src="images/lounge2.jpg" alt="Billiards Lounge">
+                </a>
+                <figcaption>Billiards Lounge</figcaption>
+            </figure>
+        </div>
+        <h3 class="gal-title">Dining &amp; Events</h3>
+        <div class="gal">
+            <figure>
+                <a href="images/restau1.jpg" target="_blank">
+                    <img loading="lazy" src="images/restau1.jpg" alt="Restaurant">
+                </a>
+                <figcaption>Restaurant</figcaption>
+            </figure>
+            <figure>
+                <a href="images/event.jpg" target="_blank">
+                    <img loading="lazy" src="images/event.jpg" alt="Event Hall">
+                </a>
+                <figcaption>Event Hall</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ================= MEETINGS & EVENTS ================= -->
+    <section id="events">
+        <div class="ev">
+            <img src="images/event.jpg" alt="Bella Vista Event Hall" loading="lazy">
+            <div>
+                <h2>Meetings &amp; Events</h2>
+                <p>
+                    The Event Hall hosts intimate celebrations, family gatherings and
+                    corporate events, framed by tropical gardens and open timber architecture.
+                </p>
+                <p>
+                    Up to <b>30 guests</b> included (maximum <b>40 guests</b>)<br>
+                    <b data-rate="Event Hall">₱15,000</b> per night · +<span data-extra="Event Hall">₱500</span> per extra guest beyond 30
+                </p>
+                <div class="ev-btns">
+                    <button type="button" class="btn o" id="hallhow-open" aria-haspopup="dialog">How to book</button>
+                    <button class="btn" data-unit="Event Hall">Book the Event Hall</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DINING & LEISURE ================= -->
+    <section id="dining">
+        <h2 class="ctr">Dining &amp; Leisure</h2>
+        <p class="ctr">Tap a card to see hours and details. Staying with us? <a href="roomservice.html">Order room service</a> from your phone.</p>
+
+        <div class="rooms">
+            <div class="rc" data-facility="Lobby Lounge">
+                <img src="images/lobby.jpg" alt="Lobby Lounge" loading="lazy">
+                <div>
+                    <h3>Lobby Lounge</h3>
+                    <p>An open-air lounge under timber beams, surrounded by tropical plants.</p>
+                </div>
+            </div>
+
+            <div class="rc" data-facility="Restaurant">
+                <img src="images/restau1.jpg" alt="Restaurant" loading="lazy">
+                <div>
+                    <h3>Restaurant</h3>
+                    <p>Dine in an airy pavilion that opens to the pool and gardens.</p>
+                </div>
+            </div>
+
+            <div class="rc" data-facility="Infinity Pool">
+                <img src="images/pool1.jpg" alt="Infinity Pool" loading="lazy">
+                <div>
+                    <h3>Infinity Pool</h3>
+                    <p>Unwind above the treetops with sweeping mountain views.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BOOKING FORM ================= -->
+    <section id="book" hidden role="dialog" aria-modal="true" aria-label="Book your stay">
+        <div class="book-pop">
+        <div class="book-head"><h2>Book Your Stay</h2><button type="button" class="btn s" id="bkclose">Close</button></div>
+        <p>Three quick steps. You pay only a downpayment to confirm. Not sure which room? <a href="#assistant">Let the Smart Booking Assistant find it.</a></p>
+
+        <div class="card steps">
+
+            <div class="msg ok gate" id="bkgate">
+                Log in or create a free account to book.
+                <button type="button" class="btn s" onclick="openAuth(false)">Login</button>
+                <button type="button" class="btn s o" onclick="openAuth(true)">Sign up</button>
+            </div>
+
+            <!-- Step 1 -->
+            <h3><span class="n">1</span> Choose your stay</h3>
+            <div class="grid">
+                <div>
+                    <label>Room / Facility
+                        <select id="un" required></select>
+                    </label>
+                    <label><span id="cilabel">Check-in (2:00 PM)</span>
+                        <input id="ci" required type="date">
+                    </label>
+                    <label id="cowrap">Check-out (12:00 NN)
+                        <input id="co" required type="date">
+                    </label>
+                    <label>Guests
+                        <input id="px" required type="number" min="1" value="2">
+                    </label>
+                </div>
+                <div>
+                    <img id="uimg" class="prev" alt="">
+                </div>
+            </div>
+
+            <!-- Event Hall only -->
+            <div class="evbox" id="evbox" hidden>
+                <h4>Tell us about your event</h4>
+                <div class="grid">
+                    <label>What event are you planning?
+                        <select id="evt" required></select>
+                    </label>
+                    <label>Start time
+                        <select id="evs"></select>
+                    </label>
+                    <label>Extra hours
+                        <select id="eve"></select>
+                    </label>
+                </div>
+                <p class="note" id="evnote"></p>
+                <details class="how-hall-mini">
+                    <summary>How to book the Event Hall</summary>
+                    <ol>
+                        <li>Pick your check-in and check-out dates above (per night).</li>
+                        <li>Choose the type of event and the number of guests (30 included, max 40).</li>
+                        <li>Add a room for overnight guests if you like.</li>
+                        <li>Accept the Terms, book, then pay the downpayment within 24 hours.</li>
+                        <li>Pay the balance at check-in. Pay the refundable ₱5,000 security deposit online (My bookings &gt; Pay deposit) or at check-in.</li>
+                    </ol>
+                </details>
+                <fieldset class="seg-wrap">
+                    <legend>Will you add a room for your guests?</legend>
+                    <div class="seg">
+                        <label><input type="radio" name="evroom" value="0" checked> No, just the hall</label>
+                        <label><input type="radio" name="evroom" value="1"> Yes, add a room</label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Extra rooms (added by js/client.js) -->
+            <div id="xrooms">
+                <label id="rcowrap" hidden>Room check-out (12:00 NN)
+                    <input id="rco" required type="date">
+                </label>
+                <div id="more"></div>
+                <button type="button" class="btn s o" id="addroom">+ Add another room</button>
+            </div>
+
+            <!-- Step 2 -->
+            <h3><span class="n">2</span> Your details</h3>
+            <p class="note"><span class="req">*</span> Required field</p>
+            <div class="grid">
+                <label>Full name <span class="req">*</span>
+                    <input id="nm" readonly>
+                </label>
+                <label>Email <span class="req">*</span>
+                    <input id="em" type="email" readonly>
+                </label>
+                <label>Mobile number <span class="req">*</span>
+                    <input id="ph" type="tel" readonly>
+                </label>
+            </div>
+
+            <!-- Step 3 -->
+            <h3><span class="n">3</span> Review &amp; book</h3>
+            <div class="sum" id="sum">Select your dates to see the total.</div>
+            <p class="note">Your room number and floor are assigned and shown once your booking is confirmed. Next, you will choose how to pay the downpayment.</p>
+            <div id="bm" aria-live="polite"></div>
+
+            <p>
+                <button class="btn" id="bk">Review Terms &amp; Book</button>
+            </p>
+        </div>
+        </div>
+    </section>
+
+    <!-- ================= GUEST REVIEWS ================= -->
+    <section id="reviews">
+        <h2 class="ctr">Guest Reviews</h2>
+        <p class="ctr" id="rvsum"></p>
+        <div class="rv-grid">
+            <div class="card" id="rvform"></div>
+            <div id="rvlist"></div>
+        </div>
+    </section>
+
+    <!-- ================= POLICIES ================= -->
+    <section id="policies">
+        <h2>Policies &amp; Terms</h2>
+        <div class="card" id="pol"></div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="contact">
+        Bella Vista Hotel &amp; Events Place · At the scenic foothills of the mountains ·
+        Elegance Rooted in Nature · Open Monday to Sunday · © 2026
+        <br>
+        <small>
+            <a class="footer-link" href="admin/login.php">Staff Login (Receptionist / Super Admin)</a>
+        </small>
+    </footer>
+
+</div>
+
+<!-- ================= HOW TO BOOK THE EVENT HALL POPUP (js/popups.js) ================= -->
+<div class="modal pop" id="hallhow" role="dialog" aria-modal="true" aria-labelledby="hallhow-t">
+    <div class="card pop-card">
+        <button type="button" class="pop-x" data-close aria-label="Close">×</button>
+        <div class="how-hall">
+<h3 id="hallhow-t">How to book the Event Hall</h3>
+            <ol>
+                <li><b>Log in</b> or create a free account. You need an account to book.</li>
+                <li>Under <b>Book Your Stay</b>, choose <b>Event Hall</b> and pick your <b>check-in and check-out dates</b>. The hall is charged per night: check-in 2:00 PM, check-out 12:00 NN.</li>
+                <li>Choose the <b>type of event</b> and the <b>number of guests</b>. 30 guests are included; each extra guest is ₱500, up to a maximum of 40.</li>
+                <li>Want your guests to stay over? Choose <b>Yes, add a room</b> to book rooms in the same reservation.</li>
+                <li>Check the price summary, read and accept the <b>Terms &amp; Conditions</b>, then press <b>Book</b>.</li>
+                <li>Pay the <b>downpayment</b> by QR or bank transfer within 24 hours and send the reference number. The front desk confirms it and your booking is approved.</li>
+                <li>On your arrival date, pay the <b>remaining balance</b> and the refundable <b>security deposit</b> (₱5,000) at the front desk. The deposit can also be paid online once your booking is confirmed (My bookings &gt; Pay deposit). It is returned at check-out, less any damage or loss.</li>
+            </ol>
+            <p class="note">Cancelling less than 3 days before check-in is non-refundable. Need help? Use the chat bubble or call the front desk.</p>
+        </div>
+        <div class="pop-foot"><button type="button" class="btn" data-close>Got it</button></div>
+    </div>
+</div>
+
+<!-- ================= TERMS & CONDITIONS POPUP ================= -->
+<div class="modal" id="tc">
+    <div class="card">
+        <h3>Terms &amp; Conditions</h3>
+        <div id="tcb"></div>
+
+        <div class="tc-foot">
+            <label class="tc-agree">
+                <input type="checkbox" id="agree" class="agree-box">
+                <span>I have read and agree to the Terms &amp; Conditions.</span>
+            </label>
+
+            <div id="tm"></div>
+
+            <div class="tc-btns">
+                <button class="btn o" id="no">Back</button>
+                <button class="btn" id="yes">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="js/required-marks.js?v=20261128"></script>
+<script src="js/common.js?v=20261132"></script>
+<script src="js/uiextras.js?v=20261128"></script>
+<script src="js/nav.js?v=20261128"></script>
+<script src="js/auth.js?v=20261203"></script>
+<script src="js/chat.js?v=20261128"></script>
+<script src="js/notifs.js?v=20261129"></script>
+<script src="js/client.js?v=20261133"></script>
+<script src="js/assistant.js?v=20261132"></script>
+<script src="js/reviews.js?v=20261132"></script>
+<script src="js/details.js?v=20261202"></script>
+<script src="js/carousel.js?v=20261128"></script>
+<script src="js/popups.js?v=20261201"></script>
+
+</body>
+
+</html>
